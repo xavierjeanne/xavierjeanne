@@ -39,7 +39,7 @@ class ListFormation extends Component
         $formation->delete();
         
         $this->refreshFormations();
-        $this->dispatch('formation-deleted');
+        $this->dispatch('formationDeleted');
     }
     
     public function render()

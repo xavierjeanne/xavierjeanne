@@ -4,7 +4,6 @@ use App\Livewire\Formations\ListFormation;
 use App\Livewire\Formations\ManageFormation;
 use App\Models\Formation;
 use App\Models\User;
-use App\Models\Skill;
 use Livewire\Livewire;
 
 uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
@@ -29,7 +28,6 @@ test('user can view their formations', function () {
 
 test('user can create a new formation', function () {
     $user = User::factory()->create();
-    $skill = Skill::factory()->create();
     
     Livewire::actingAs($user)
         ->test(ManageFormation::class)
@@ -39,7 +37,6 @@ test('user can create a new formation', function () {
         ->set('date', '2023-01-01')
         ->set('organisme', 'ifpa')
         ->set('description', 'Test description')
-        ->set('selectedSkills', [$skill->id])
         ->call('save')
         ->assertDispatched('formationAdded');
         

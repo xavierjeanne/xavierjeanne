@@ -39,7 +39,7 @@ test('user can create a new realisation', function () {
         ->test(ManageRealisation::class)
         ->call('create')
         ->set('title', 'New Realisation')
-        ->set('type', 'type')
+        ->set('company', 'Test Company')
         ->set('link', 'http://url.fr')
         ->set('description', 'Test description')
         ->set('selectedSkills', [$skill->id])
@@ -49,13 +49,17 @@ test('user can create a new realisation', function () {
     $this->assertDatabaseHas('realisations', [
         'user_id' => $user->id,
         'title' => 'New Realisation',
-        'type' => 'type',
+        'company' => 'Test Company',
     ]);
 });
 
 test('user can edit an realisation', function () {
     $user = User::factory()->create();
-    $realisation = Realisation::factory()->create(['user_id' => $user->id, 'title' => 'Old Realisation']);
+    $realisation = Realisation::factory()->create([
+        'user_id' => $user->id,
+        'title' => 'Old Realisation',
+        'company' => 'Old Company',
+    ]);
     
     $component = Livewire::actingAs($user)
         ->test(ManageRealisation::class)
@@ -67,11 +71,13 @@ test('user can edit an realisation', function () {
     // Now update the title and save
     $component
         ->set('title', 'Updated Realisation')
+        ->set('company', 'Updated Company')
         ->call('save');
     
     // Check the database directly
     $updatedRealisation = Realisation::find($realisation->id);
     expect($updatedRealisation->title)->toBe('Updated Realisation');
+    expect($updatedRealisation->company)->toBe('Updated Company');
 });
 
 test('user can delete an realisation', function () {

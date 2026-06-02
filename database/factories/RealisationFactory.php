@@ -29,7 +29,7 @@ class RealisationFactory extends Factory
             'user_id' => User::factory(),
             'title' => fake()->jobTitle(),
             'link' => fake()->url(),
-            'type' => fake()->paragraph(),
+            'company' => fake()->company(),
             'description' => fake()->paragraph(),
         ];
     }

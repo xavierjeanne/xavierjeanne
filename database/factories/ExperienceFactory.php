@@ -25,12 +25,17 @@ class ExperienceFactory extends Factory
      */
     public function definition(): array
     {
+        $startDate = fake()->dateTimeBetween('-10 years', '-1 month');
+        $hasEndDate = fake()->boolean(70);
+
         return [
             'user_id' => User::factory(),
             'title' => fake()->jobTitle(),
             'entreprise' => fake()->company(),
-            'date_debut' => fake()->date(),
-            'date_fin' => fake()->optional(0.7)->date(),
+            'date_debut' => $startDate->format('Y-m-d'),
+            'date_fin' => $hasEndDate
+                ? fake()->dateTimeBetween($startDate, 'now')->format('Y-m-d')
+                : null,
             'description' => fake()->paragraph(),
         ];
     }
