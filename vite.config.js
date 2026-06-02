@@ -15,4 +15,9 @@ export default defineConfig({
     server: {
         cors: true,
     },
+    optimizeDeps: {
+        include: [
+            '@ckeditor/ckeditor5-build-classic'
+        ]
+    }
 });

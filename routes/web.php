@@ -9,20 +9,15 @@ use App\Http\Controllers\HomeController;
 use App\Livewire\Formations\ManageFormation;
 use App\Livewire\Experiences\ManageExperience;
 use App\Livewire\Realisations\ManageRealisation;
+use App\Livewire\Articles\ManageArticle;
+use App\Livewire\Themes\ManageTheme;
 
 Route::get('/', [HomeController::class,'index'])->name('home');
-Route::get('/old', function() {
-    $experiences = \App\Models\Experience::orderBy('date_debut', 'desc')->get();
-    $formations = \App\Models\Formation::orderBy('date', 'desc')->get();
-    $skills = \App\Models\Skill::all();
-    $realisations = \App\Models\Realisation::with('skills')->get();
-    $user = \App\Models\User::first();
-    return view('welcome', compact('experiences', 'formations', 'skills', 'realisations', 'user'));
-})->name('old');
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
+
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
@@ -34,6 +29,8 @@ Route::middleware(['auth'])->group(function () {
     Route::get('experiences', ManageExperience::class)->name('experiences');
     Route::get('skills', ManageSkill::class)->name('skills');
     Route::get('realisations', ManageRealisation::class)->name('realisations');
+    Route::get('articles', ManageArticle::class)->name('articles');
+    Route::get('themes', ManageTheme::class)->name('themes');
 });
 
 require __DIR__.'/auth.php';

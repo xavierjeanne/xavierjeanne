@@ -19,6 +19,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Livewire v3 defaults to "layouts::app" when no app config is published.
+        // This project stores layouts in resources/views/components/layouts.
+        config()->set('livewire.component_layout', 'components.layouts.app');
     }
 }

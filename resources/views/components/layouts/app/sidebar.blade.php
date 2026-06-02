@@ -18,6 +18,8 @@
                     <flux:navlist.item icon="building-office" :href="route('experiences')" :current="request()->routeIs('experiences')" wire:navigate>{{ __('Expérience') }}</flux:navlist.item>
                     <flux:navlist.item icon="chart-bar" :href="route('skills')" :current="request()->routeIs('skills')" wire:navigate>{{ __('Skill') }}</flux:navlist.item>
                     <flux:navlist.item icon="star" :href="route('realisations')" :current="request()->routeIs('realisations')" wire:navigate>{{ __('Réalisation') }}</flux:navlist.item>
+                    <flux:navlist.item icon="folder" :href="route('themes')" :current="request()->routeIs('themes')" wire:navigate>{{ __('Theme') }}</flux:navlist.item>
+                    <flux:navlist.item icon="document-text" :href="route('articles')" :current="request()->routeIs('articles')" wire:navigate>{{ __('Article') }}</flux:navlist.item>
                 </flux:navlist.group>
             </flux:navlist>
 

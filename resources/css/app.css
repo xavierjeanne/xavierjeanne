@@ -60,21 +60,21 @@
     body::before {
         content: '';
         @apply absolute inset-0 pointer-events-none;
-        background-image: 
+        background-image:
             linear-gradient(45deg, transparent 48%, rgba(139, 92, 246, 0.15) 49%, rgba(139, 92, 246, 0.15) 51%, transparent 52%),
             linear-gradient(-30deg, transparent 47%, rgba(139, 92, 246, 0.1) 48%, rgba(139, 92, 246, 0.1) 52%, transparent 53%),
             linear-gradient(60deg, transparent 46%, rgba(139, 92, 246, 0.12) 48%, rgba(139, 92, 246, 0.12) 50%, transparent 52%),
             linear-gradient(-45deg, transparent 48.5%, rgba(139, 92, 246, 0.08) 49%, rgba(139, 92, 246, 0.08) 51%, transparent 51.5%),
             linear-gradient(20deg, transparent 47.5%, rgba(139, 92, 246, 0.09) 48.5%, rgba(139, 92, 246, 0.09) 51.5%, transparent 52.5%),
             linear-gradient(-60deg, transparent 48%, rgba(139, 92, 246, 0.11) 49.5%, rgba(139, 92, 246, 0.11) 50.5%, transparent 52%);
-        background-size: 
+        background-size:
             120px 120px,
             90px 90px,
             150px 150px,
             80px 80px,
             110px 110px,
             140px 140px;
-        background-position: 
+        background-position:
             0 0,
             40px 30px,
             80px 60px,
@@ -134,4 +134,15 @@ select:focus[data-flux-control] {
       @apply opacity-100 translate-y-0;
     }
   }
+}
+select{
+    background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    height: 2.5rem;
+   border-color:color-mix(in oklab, var(--color-white) 10%, transparent);
+}
+.ck.ck-reset{
+    color: black;
+}
+.ck-editor__editable {
+    min-height: 300px !important;
 }
