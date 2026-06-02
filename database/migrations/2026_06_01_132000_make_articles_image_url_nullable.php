@@ -1,7 +1,8 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -10,7 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        DB::statement('ALTER TABLE articles MODIFY image_url VARCHAR(255) NULL');
+        Schema::table('articles', function (Blueprint $table) {
+            $table->string('image_url')->nullable()->change();
+        });
     }
 
     /**
@@ -18,6 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement('ALTER TABLE articles MODIFY image_url VARCHAR(255) NOT NULL');
+        Schema::table('articles', function (Blueprint $table) {
+            $table->string('image_url')->nullable(false)->change();
+        });
     }
 };
